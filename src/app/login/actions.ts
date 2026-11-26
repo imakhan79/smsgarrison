@@ -32,3 +32,13 @@ export async function signOut() {
   await supabase.auth.signOut();
   redirect("/login");
 }
+
+export async function demoSignIn(form: FormData) {
+  const { DEMO_ACCOUNTS, DEMO_PASSWORD, demoEnabled } = await import("@/lib/demo");
+  const account = DEMO_ACCOUNTS.find((a) => a.role === form.get("role"));
+  if (!demoEnabled() || !account) redirect("/login");
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithPassword({ email: account.email, password: DEMO_PASSWORD });
+  if (error) redirect(`/login?error=${encodeURIComponent(error.message)}`);
+  redirect("/");
+}

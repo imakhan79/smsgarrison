@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Flash } from "@/components/ui";
-import { signIn, signUp } from "./actions";
+import { DEMO_ACCOUNTS, DEMO_PASSWORD, demoEnabled } from "@/lib/demo";
+import { signIn, signUp, demoSignIn } from "./actions";
 
 // Every view depends on the signed-in user, so render per request.
 export const instant = false;
@@ -41,6 +42,25 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
           </label>
           <button className="btn btn-primary w-full">{signup ? "Create account" : "Sign in"}</button>
         </form>
+        {demoEnabled() && !signup && (
+          <section className="card mt-4">
+            <h2 className="card-title mb-1">Try a demo account</h2>
+            <p className="mb-3 text-xs text-slate-500">
+              One click signs you in. Password for all: <code className="rounded bg-slate-100 px-1">{DEMO_PASSWORD}</code>
+            </p>
+            <div className="grid grid-cols-2 gap-2">
+              {DEMO_ACCOUNTS.map((a) => (
+                <form key={a.role} action={demoSignIn}>
+                  <input type="hidden" name="role" value={a.role} />
+                  <button className="btn h-full w-full flex-col items-start text-left" title={a.email}>
+                    <span className="font-semibold text-indigo-700">{a.name}</span>
+                    <span className="text-xs font-normal text-slate-500">{a.blurb}</span>
+                  </button>
+                </form>
+              ))}
+            </div>
+          </section>
+        )}
         <p className="mt-4 text-center text-sm text-slate-500">
           {signup ? (
             <>Already have an account? <Link href="/login" className="link">Sign in</Link></>
