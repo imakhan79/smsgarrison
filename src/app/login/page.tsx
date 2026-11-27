@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Flash } from "@/components/ui";
 import { DEMO_ACCOUNTS, DEMO_PASSWORD, demoEnabled } from "@/lib/demo";
@@ -17,12 +18,12 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const error = typeof sp.error === "string" ? (MESSAGES[sp.error] ?? sp.error) : undefined;
 
   return (
-    <main className="flex min-h-screen items-center justify-center p-6">
+    <main className="flex min-h-screen items-center justify-center bg-gradient-to-b from-brand-950 via-brand-900 to-brand-700 p-6">
       <div className="w-full max-w-sm">
-        <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-600 text-lg font-bold text-white">IMS</div>
-          <h1 className="text-xl font-semibold">Institute Management System</h1>
-          <p className="mt-1 text-sm text-slate-500">{signup ? "Create your account" : "Sign in to continue"}</p>
+        <div className="mb-6 text-center text-white">
+          <Image src="/logo.png" alt="Lahore Garrison Institute of Technical Education crest" width={112} height={112} className="mx-auto mb-4 h-28 w-28 rounded-full bg-white p-1 shadow-lg ring-4 ring-gold-500/70" priority />
+          <h1 className="text-xl font-semibold tracking-wide">Lahore Garrison Institute of Technical Education</h1>
+          <p className="mt-1 text-sm text-brand-100/80">{signup ? "Create your account" : "Sign in to continue"}</p>
         </div>
         <Flash error={error} ok={sp.ok} />
         <form action={signup ? signUp : signIn} className="card space-y-4">
@@ -53,7 +54,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
                 <form key={a.role} action={demoSignIn}>
                   <input type="hidden" name="role" value={a.role} />
                   <button className="btn h-full w-full flex-col items-start text-left" title={a.email}>
-                    <span className="font-semibold text-indigo-700">{a.name}</span>
+                    <span className="font-semibold text-brand-700">{a.name}</span>
                     <span className="text-xs font-normal text-slate-500">{a.blurb}</span>
                   </button>
                 </form>
@@ -61,7 +62,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
             </div>
           </section>
         )}
-        <p className="mt-4 text-center text-sm text-slate-500">
+        <p className="mt-4 text-center text-sm text-brand-100/80 [&_a]:text-gold-300">
           {signup ? (
             <>Already have an account? <Link href="/login" className="link">Sign in</Link></>
           ) : (

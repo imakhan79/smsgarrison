@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getMember } from "@/lib/auth";
 import { LABELS } from "@/lib/format";
 import { NavLink } from "@/components/nav-link";
@@ -27,22 +28,25 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const { member } = await getMember();
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
-      <aside className="border-b border-slate-200 bg-white md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0 md:border-b-0 md:border-r">
+      <aside className="border-b-4 border-gold-500 bg-brand-900 text-white md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0 md:border-b-0 md:border-r-4">
         <div className="flex h-full flex-col p-4">
-          <div className="mb-6 flex items-center gap-2 px-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-xs font-bold text-white">IMS</div>
-            <div className="text-sm font-semibold leading-tight">Institute<br />Management</div>
+          <div className="mb-6 flex items-center gap-3 px-1">
+            <Image src="/logo.png" alt="LGITE crest" width={48} height={48} className="h-12 w-12 shrink-0 rounded-full bg-white p-0.5" priority />
+            <div className="leading-tight">
+              <div className="text-base font-bold tracking-wider">LGITE</div>
+              <div className="text-[11px] text-brand-100/80">Lahore Garrison Institute of Technical Education</div>
+            </div>
           </div>
           <nav className="flex flex-wrap gap-1 md:block md:space-y-1">
             {NAV[member.role].map((n) => (
               <NavLink key={n.href} href={n.href} exact={n.exact}>{n.label}</NavLink>
             ))}
           </nav>
-          <div className="mt-6 border-t border-slate-100 px-2 pt-4 md:mt-auto">
+          <div className="mt-6 border-t border-white/10 px-2 pt-4 md:mt-auto">
             <div className="truncate text-sm font-medium">{member.full_name}</div>
-            <div className="mb-3 text-xs text-slate-500">{LABELS[member.role]}</div>
+            <div className="mb-3 text-xs text-gold-300">{LABELS[member.role]}</div>
             <form action={signOut}>
-              <button className="btn btn-sm w-full">Sign out</button>
+              <button className="btn btn-sm w-full border-white/20 bg-white/5 text-white hover:bg-white/15">Sign out</button>
             </form>
           </div>
         </div>

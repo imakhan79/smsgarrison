@@ -25,7 +25,7 @@ export default async function FacultyHome() {
         {courses?.length ? (
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {(courses as Course[]).map((c) => (
-              <Link key={c.id} href={`/faculty/courses/${c.id}`} className="rounded-lg border border-slate-200 p-4 hover:border-indigo-300 hover:bg-indigo-50/40">
+              <Link key={c.id} href={`/faculty/courses/${c.id}`} className="rounded-lg border border-slate-200 p-4 hover:border-brand-300 hover:bg-brand-50/40">
                 <div className="font-semibold">{c.title}</div>
                 <div className="mt-1 text-xs text-slate-500">{date(c.start_date)} – {date(c.end_date)} · {count[c.id] ?? 0} students</div>
                 <div className="mt-2 text-sm text-slate-600">

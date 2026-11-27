@@ -179,7 +179,7 @@ export default async function CoursePage({ params, searchParams }: PageProps<"/a
                 {DAYS.map((d, i) => (
                   <label key={d} className="cursor-pointer">
                     <input type="checkbox" name="day_of_week" value={i} className="peer sr-only" />
-                    <span className="inline-block rounded-md border border-slate-300 px-2 py-1 text-xs peer-checked:border-indigo-600 peer-checked:bg-indigo-600 peer-checked:text-white">{d.slice(0, 3)}</span>
+                    <span className="inline-block rounded-md border border-slate-300 px-2 py-1 text-xs peer-checked:border-brand-600 peer-checked:bg-brand-600 peer-checked:text-white">{d.slice(0, 3)}</span>
                   </label>
                 ))}
               </div>

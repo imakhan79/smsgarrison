@@ -16,7 +16,7 @@ const TONES: Record<string, string> = {
 
 export function Badge({ value }: { value: string }) {
   return (
-    <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${TONES[value] ?? "bg-indigo-50 text-indigo-700 ring-indigo-200"}`}>
+    <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${TONES[value] ?? "bg-brand-50 text-brand-700 ring-brand-200"}`}>
       {LABELS[value] ?? value}
     </span>
   );
@@ -31,7 +31,7 @@ export function PageHeader({ title, subtitle, back, children }: { title: string;
             ← {back.label}
           </Link>
         )}
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-brand-900">{title}</h1>
         {subtitle && <p className="mt-1 text-sm text-slate-500">{subtitle}</p>}
       </div>
       <div className="flex flex-wrap gap-2">{children}</div>
@@ -51,9 +51,9 @@ export function Empty({ children }: { children: React.ReactNode }) {
 
 export function Stat({ label, value, href }: { label: string; value: React.ReactNode; href?: string }) {
   const body = (
-    <div className="card">
+    <div className="card border-t-4 border-t-brand-600">
       <div className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</div>
-      <div className="mt-1 text-2xl font-semibold tabular-nums">{value}</div>
+      <div className="mt-1 text-2xl font-semibold tabular-nums text-brand-900">{value}</div>
     </div>
   );
   return href ? <Link href={href} className="block hover:opacity-90">{body}</Link> : body;
